@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amul Kool | Real Milk, Real Refreshment</title>
+  <meta name="description" content="Experience the refreshing world of Amul Kool Rose with our interactive 3D fluid scroll animation. Made with 100% pure milk and natural rose flavor." />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+
+  <!-- Clean Preloader -->
+  <div id="preloader" class="preloader">
+    <div class="loader-content">
+      <div class="loader-spinner"></div>
+      <div class="loader-title">Crafting Pure Chill...</div>
+      <div class="progress-bar-container">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+      <div id="loader-percent" class="loader-percent">0%</div>
+    </div>
+  </div>
+
+  <!-- Transparent Navigation Bar -->
+  <header class="site-navbar" id="site-navbar">
+    <div class="nav-container">
+      <a href="#scroll-spacer" class="nav-brand" aria-label="Amul Kool Home">
+        <span class="logo-amul">Amul</span>
+        <span class="logo-kool">KOOL</span>
+      </a>
+
+      <!-- Desktop Nav Menus -->
+      <nav class="nav-links" id="nav-links">
+        <a href="#scroll-spacer" class="nav-link active">Animation</a>
+        <a href="#flavors" class="nav-link">Flavors</a>
+        <a href="#nutrition" class="nav-link">Nutrition</a>
+        <a href="#why-kool" class="nav-link">Why Kool</a>
+        <a href="#store-locator" class="nav-link">Locate Hub</a>
+        <a href="#order-now" class="nav-link">Order Packs</a>
+      </nav>
+
+      <!-- Right Action Controls -->
+      <div class="nav-actions">
+        <a href="#order-now" class="nav-cta-btn">
+          <i class="fa-solid fa-bolt"></i>
+          <span>Order Chilled</span>
+        </a>
+        <button id="nav-cart-btn" class="nav-cart-btn" title="View Cart" aria-label="View Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span id="cart-badge-count" class="cart-badge">0</span>
+        </button>
+        <button id="nav-mobile-toggle" class="nav-mobile-toggle" aria-label="Toggle Navigation Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation Menu -->
+    <div class="nav-mobile-menu" id="nav-mobile-menu">
+      <a href="#scroll-spacer" class="mobile-nav-link">Animation</a>
+      <a href="#flavors" class="mobile-nav-link">Flavors</a>
+      <a href="#nutrition" class="mobile-nav-link">Nutrition</a>
+      <a href="#why-kool" class="mobile-nav-link">Why Kool</a>
+      <a href="#store-locator" class="mobile-nav-link">Locate Hub</a>
+      <a href="#order-now" class="mobile-nav-link">Order Packs</a>
+    </div>
+  </header>
+
+  <!-- Full-Screen Fixed Canvas Viewport (Plays all 240 frames) -->
+  <div class="canvas-viewport" id="canvas-viewport">
+    <canvas id="animation-canvas"></canvas>
+  </div>
+
+  <!-- Top Hero Brand Heading Overlay (Fades away by 30% scroll) -->
+  <div class="scroll-hero-overlay" id="scroll-hero-overlay">
+    <h1 class="hero-brand-heading">
+      <span class="brand-amul">Amul</span>
+      <span class="brand-kool">KOOL</span>
+    </h1>
+    <p class="hero-brand-subheading">THE TASTE OF INDIA</p>
+  </div>
+
+  <!-- Scroll Height Track Spacer for 240 Frames Animation -->
+  <div class="scroll-spacer" id="scroll-spacer">
+    <div class="scroll-hint">
+      <span>Scroll Down to Discover</span>
+      <div class="scroll-arrow">↓</div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       WEBSITE CONTENT SECTIONS (BELOW SCROLL ANIMATION)
+       ======================================================== -->
+  <main class="website-content-section" id="website-content">
+
+    <!-- Interactive Flavors Carousel Section -->
+    <section class="section flavors-section" id="flavors">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-tag">Flavors of Joy</span>
+          <h2 class="section-heading">Discover The Amul Kool Spectrum</h2>
+          <p class="section-subheading">Every bottle is a tribute to authentic Indian aromas, rich dairy, and refreshing taste.</p>
+        </div>
+
+        <div class="flavors-grid">
+          <!-- Flavor Card 1: Rose -->
+          <div class="flavor-card active-flavor" data-flavor="rose" style="--flavor-color: #ff6b8b; --flavor-bg: rgba(255, 107, 139, 0.12);">
+            <div class="flavor-header">
+              <span class="fl-tag">Bestseller</span>
+              <span class="fl-rating"><i class="fa-solid fa-star"></i> 4.9 (12k)</span>
+            </div>
+            <div class="flavor-visual">
+              <div class="flavor-symbol"><i class="fa-solid fa-spa"></i></div>
+              <h3 class="fl-title">Royal Rose</h3>
+            </div>
+            <p class="fl-desc">Infused with fragrant Damascus rose petals and rich condensed milk notes for supreme coolness.</p>
+            <div class="fl-specs">
+              <span><strong>200ml</strong></span>
+              <span><strong>₹30</strong> / bottle</span>
+            </div>
+            <button class="add-to-cart-btn" data-product="Amul Kool Rose (200ml)" data-price="30">
+              <i class="fa-solid fa-plus"></i> Add To Cart
+            </button>
+          </div>
+
+          <!-- Flavor Card 2: Kesar -->
+          <div class="flavor-card" data-flavor="kesar" style="--flavor-color: #f59e0b; --flavor-bg: rgba(245, 158, 11, 0.12);">
+            <div class="flavor-header">
+              <span class="fl-tag">Royal Heritage</span>
+              <span class="fl-rating"><i class="fa-solid fa-star"></i> 4.9 (9.8k)</span>
+            </div>
+            <div class="flavor-visual">
+              <div class="flavor-symbol"><i class="fa-solid fa-crown"></i></div>
+              <h3 class="fl-title">Kashmiri Kesar</h3>
+            </div>
+            <p class="fl-desc">Pure saffron strands brewed with toasted almond flakes for an opulent royal Indian delight.</p>
+            <div class="fl-specs">
+              <span><strong>200ml</strong></span>
+              <span><strong>₹35</strong> / bottle</span>
+            </div>
+            <button class="add-to-cart-btn" data-product="Amul Kool Kesar (200ml)" data-price="35">
+              <i class="fa-solid fa-plus"></i> Add To Cart
+            </button>
+          </div>
+
+          <!-- Flavor Card 3: Elaichi -->
+          <div class="flavor-card" data-flavor="elaichi" style="--flavor-color: #10b981; --flavor-bg: rgba(16, 185, 129, 0.12);">
+            <div class="flavor-header">
+              <span class="fl-tag">Aromatic</span>
+              <span class="fl-rating"><i class="fa-solid fa-star"></i> 4.8 (8.1k)</span>
+            </div>
+            <div class="flavor-visual">
+              <div class="flavor-symbol"><i class="fa-solid fa-seedling"></i></div>
+              <h3 class="fl-title">Green Elaichi</h3>
+            </div>
+            <p class="fl-desc">Freshly crushed Malabar cardamom pods providing a soothing herbal zing and cooling finish.</p>
+            <div class="fl-specs">
+              <span><strong>200ml</strong></span>
+              <span><strong>₹30</strong> / bottle</span>
+            </div>
+            <button class="add-to-cart-btn" data-product="Amul Kool Elaichi (200ml)" data-price="30">
+              <i class="fa-solid fa-plus"></i> Add To Cart
+            </button>
+          </div>
+
+          <!-- Flavor Card 4: Badam -->
+          <div class="flavor-card" data-flavor="badam" style="--flavor-color: #d97706; --flavor-bg: rgba(217, 119, 6, 0.12);">
+            <div class="flavor-header">
+              <span class="fl-tag">Energy Boost</span>
+              <span class="fl-rating"><i class="fa-solid fa-star"></i> 4.9 (11k)</span>
+            </div>
+            <div class="flavor-visual">
+              <div class="flavor-symbol"><i class="fa-solid fa-bolt"></i></div>
+              <h3 class="fl-title">Rich Badam</h3>
+            </div>
+            <p class="fl-desc">Crunchy California almonds ground into rich milk, loaded with Vitamin E and hearty nutrients.</p>
+            <div class="fl-specs">
+              <span><strong>200ml</strong></span>
+              <span><strong>₹35</strong> / bottle</span>
+            </div>
+            <button class="add-to-cart-btn" data-product="Amul Kool Badam (200ml)" data-price="35">
+              <i class="fa-solid fa-plus"></i> Add To Cart
+            </button>
+          </div>
+
+          <!-- Flavor Card 5: Cafe -->
+          <div class="flavor-card" data-flavor="cafe" style="--flavor-color: #8b5cf6; --flavor-bg: rgba(139, 92, 246, 0.12);">
+            <div class="flavor-header">
+              <span class="fl-tag">Cold Brew Kick</span>
+              <span class="fl-rating"><i class="fa-solid fa-star"></i> 4.8 (7.5k)</span>
+            </div>
+            <div class="flavor-visual">
+              <div class="flavor-symbol"><i class="fa-solid fa-mug-hot"></i></div>
+              <h3 class="fl-title">Kool Cafe</h3>
+            </div>
+            <p class="fl-desc">Slow-roasted Arabica coffee infused with creamy chilled dairy for quick alertness & smooth bliss.</p>
+            <div class="fl-specs">
+              <span><strong>200ml</strong></span>
+              <span><strong>₹35</strong> / bottle</span>
+            </div>
+            <button class="add-to-cart-btn" data-product="Amul Kool Cafe (200ml)" data-price="35">
+              <i class="fa-solid fa-plus"></i> Add To Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nutrition & Quality Standards Section -->
+    <section class="section nutrition-section" id="nutrition">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-tag">Pure Dairy Goodness</span>
+          <h2 class="section-heading">Nutritional Excellence in Every Sip</h2>
+          <p class="section-subheading">Compare how Amul Kool delivers real milk nutrients against sugary sodas and artificial energy drinks.</p>
+        </div>
+
+        <div class="nutrition-layout">
+          <!-- Interactive Macro Breakdown Cards -->
+          <div class="macro-cards-grid">
+            <div class="macro-card">
+              <div class="macro-icon"><i class="fa-solid fa-dumbbell"></i></div>
+              <div class="macro-content">
+                <span class="macro-val">8.2g</span>
+                <span class="macro-title">Dairy Protein</span>
+                <p class="macro-info">Complete amino acids from pure bovine milk for muscle nourishment.</p>
+              </div>
+            </div>
+
+            <div class="macro-card">
+              <div class="macro-icon"><i class="fa-solid fa-bone"></i></div>
+              <div class="macro-content">
+                <span class="macro-val">280mg</span>
+                <span class="macro-title">Bioavailable Calcium</span>
+                <p class="macro-info">30% of your daily calcium intake for strong bones & teeth.</p>
+              </div>
+            </div>
+
+            <div class="macro-card">
+              <div class="macro-icon"><i class="fa-solid fa-capsules"></i></div>
+              <div class="macro-content">
+                <span class="macro-val">Vit B12 & A</span>
+                <span class="macro-title">Essential Micronutrients</span>
+                <p class="macro-info">Fortified with vitality vitamins to support all-day natural energy.</p>
+              </div>
+            </div>
+
+            <div class="macro-card">
+              <div class="macro-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+              <div class="macro-content">
+                <span class="macro-val">0g</span>
+                <span class="macro-title">Zero Trans Fat</span>
+                <p class="macro-info">Wholesome double-toned milk formulation with balanced fats.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Comparison Table Glass Container -->
+          <div class="comparison-card glass-panel">
+            <h3 class="comp-title">Why Milk Beats Carbonated Drinks</h3>
+            <div class="table-responsive">
+              <table class="comp-table">
+                <thead>
+                  <tr>
+                    <th>Metric (per 200ml)</th>
+                    <th class="highlight-th">Amul Kool Rose</th>
+                    <th>Carbonated Soda</th>
+                    <th>Synthetic Energy Drink</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Core Base</strong></td>
+                    <td class="good-cell"><i class="fa-solid fa-circle-check"></i> 100% Real Milk</td>
+                    <td class="bad-cell"><i class="fa-solid fa-circle-xmark"></i> Carbonated Water</td>
+                    <td class="bad-cell"><i class="fa-solid fa-circle-xmark"></i> Water & Chemicals</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Natural Protein</strong></td>
+                    <td class="good-cell"><i class="fa-solid fa-circle-check"></i> 8.2 Grams</td>
+                    <td class="bad-cell"><i class="fa-solid fa-circle-xmark"></i> 0 Grams</td>
+                    <td class="bad-cell"><i class="fa-solid fa-circle-xmark"></i> 0 Grams</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Calcium Content</strong></td>
+                    <td class="good-cell"><i class="fa-solid fa-circle-check"></i> 280 mg</td>
+                    <td class="bad-cell"><i class="fa-solid fa-circle-xmark"></i> 0 mg</td>
+                    <td class="bad-cell"><i class="fa-solid fa-circle-xmark"></i> 0 mg</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Chemical Acidity (pH)</strong></td>
+                    <td class="good-cell"><i class="fa-solid fa-circle-check"></i> Neutral / Soothing (6.7)</td>
+                    <td class="bad-cell"><i class="fa-solid fa-circle-xmark"></i> Highly Acidic (2.5)</td>
+                    <td class="bad-cell"><i class="fa-solid fa-circle-xmark"></i> Highly Acidic (2.8)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Amul Kool Quality Highlights -->
+    <section class="section why-section" id="why-kool">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-tag">Uncompromised Standard</span>
+          <h2 class="section-heading">The Amul Quality Promise</h2>
+          <p class="section-subheading">From 3.6 million farmer cooperative members to your chilled refrigerator.</p>
+        </div>
+
+        <div class="why-grid">
+          <div class="why-card glass-panel">
+            <div class="why-icon-box">
+              <i class="fa-solid fa-cow"></i>
+            </div>
+            <h3>Farmer Owned & Backed</h3>
+            <p>Every bottle empowers rural dairy farmers across 18,000+ village societies of Gujarat and India.</p>
+          </div>
+
+          <div class="why-card glass-panel">
+            <div class="why-icon-box">
+              <i class="fa-solid fa-temperature-arrow-down"></i>
+            </div>
+            <h3>Continuous Cold Chain</h3>
+            <p>Processed under aseptic conditions and chilled across state-of-the-art cold storage networks.</p>
+          </div>
+
+          <div class="why-card glass-panel">
+            <div class="why-icon-box">
+              <i class="fa-solid fa-leaf"></i>
+            </div>
+            <h3>Natural Aroma Extracts</h3>
+            <p>Crafted with real natural essence, devoid of heavy chemical additives or synthetic binders.</p>
+          </div>
+
+          <div class="why-card glass-panel">
+            <div class="why-icon-box">
+              <i class="fa-solid fa-truck-fast"></i>
+            </div>
+            <h3>Pan-India Availability</h3>
+            <p>Found at over 1,000,000 retail counters, Amul Preferred Outlets, and quick-commerce apps.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Store Locator & City Hub Selector -->
+    <section class="section store-section" id="store-locator">
+      <div class="section-container">
+        <div class="store-card-wrapper glass-panel">
+          <div class="store-info-side">
+            <span class="section-tag">Instant Refreshment</span>
+            <h2 class="section-heading">Find Amul Kool Near You</h2>
+            <p>Select your city to check live cold-chain availability and nearest Amul Parlour hubs.</p>
+            
+            <div class="city-selector-group">
+              <label for="city-select"><i class="fa-solid fa-location-dot"></i> Choose Hub City:</label>
+              <select id="city-select" class="city-dropdown">
+                <option value="mumbai">Mumbai — 420+ Parlours Active</option>
+                <option value="delhi">Delhi NCR — 510+ Parlours Active</option>
+                <option value="ahmedabad" selected>Ahmedabad (Anand HQ) — 380+ Parlours Active</option>
+                <option value="bengaluru">Bengaluru — 290+ Parlours Active</option>
+                <option value="kolkata">Kolkata — 240+ Parlours Active</option>
+                <option value="chennai">Chennai — 190+ Parlours Active</option>
+                <option value="hyderabad">Hyderabad — 210+ Parlours Active</option>
+                <option value="pune">Pune — 180+ Parlours Active</option>
+              </select>
+            </div>
+
+            <div class="delivery-status-card" id="delivery-status">
+              <div class="status-indicator">
+                <span class="pulse-dot"></span>
+                <strong>Chilled Stock Available</strong>
+              </div>
+              <p id="city-eta-text">Instant 10-15 min delivery ready via Swiggy Instamart, Blinkit, Zepto & Amul Parlour Express in <span id="city-name-display">Ahmedabad</span>.</p>
+            </div>
+          </div>
+
+          <div class="store-map-side">
+            <div class="mock-map-view">
+              <div class="map-grid-bg"></div>
+              <div class="map-pin pin-1"><i class="fa-solid fa-store"></i><span>Amul Scoop Parlour</span></div>
+              <div class="map-pin pin-2"><i class="fa-solid fa-store"></i><span>Amul Express Hub</span></div>
+              <div class="map-pin pin-3"><i class="fa-solid fa-store"></i><span>Cold-Chain Superstore</span></div>
+              <div class="center-radar-pulse"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pre-Order / Variety Pack Showcase -->
+    <section class="section order-section" id="order-now">
+      <div class="section-container">
+        <div class="order-box glass-panel">
+          <div class="order-text">
+            <span class="section-tag"><i class="fa-solid fa-gift"></i> Party & Family Packs</span>
+            <h2>Stock Your Fridge with Amul Kool</h2>
+            <p>Get chilled assorted bundles delivered straight to your doorstep with guaranteed cold packaging.</p>
+          </div>
+          <div class="packs-grid">
+            <div class="pack-card">
+              <h4>Rose Chill 6-Pack</h4>
+              <div class="pack-price">₹180 <span>(₹30/bottle)</span></div>
+              <p>6 x 200ml Amul Kool Rose</p>
+              <button class="primary-btn add-to-cart-btn" data-product="Rose Chill 6-Pack" data-price="180">
+                <i class="fa-solid fa-cart-plus"></i> Add Pack
+              </button>
+            </div>
+
+            <div class="pack-card featured-pack">
+              <div class="pack-badge">Best Value</div>
+              <h4>Variety Royal 12-Pack</h4>
+              <div class="pack-price">₹360 <span>(Save 10%)</span></div>
+              <p>4 Rose + 4 Kesar + 4 Badam</p>
+              <button class="primary-btn add-to-cart-btn" data-product="Variety Royal 12-Pack" data-price="360">
+                <i class="fa-solid fa-cart-plus"></i> Add Pack
+              </button>
+            </div>
+
+            <div class="pack-card">
+              <h4>Cafe & Elaichi Duo (8-Pack)</h4>
+              <div class="pack-price">₹260 <span>(₹32/bottle)</span></div>
+              <p>4 Kool Cafe + 4 Kool Elaichi</p>
+              <button class="primary-btn add-to-cart-btn" data-product="Cafe & Elaichi Duo (8-Pack)" data-price="260">
+                <i class="fa-solid fa-cart-plus"></i> Add Pack
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Slide-Over Shopping Cart Drawer -->
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay"></div>
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h3><i class="fa-solid fa-bag-shopping"></i> Your Refreshment Cart</h3>
+      <button id="cart-close-btn" class="close-btn" aria-label="Close Cart">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="cart-body" id="cart-body">
+      <div class="cart-empty-state" id="cart-empty-state">
+        <i class="fa-solid fa-bottle-droplet"></i>
+        <p>Your cart is looking thirsty!</p>
+        <span>Add some chilled Amul Kool flavors above.</span>
+      </div>
+      <div class="cart-items-list" id="cart-items-list"></div>
+    </div>
+
+    <div class="cart-footer" id="cart-footer">
+      <div class="cart-subtotal-row">
+        <span>Subtotal</span>
+        <span id="cart-subtotal-val">₹0</span>
+      </div>
+      <div class="cart-delivery-row">
+        <span>Cold Chain Delivery</span>
+        <span class="free-tag">FREE</span>
+      </div>
+      <div class="cart-total-row">
+        <span>Total Amount</span>
+        <span id="cart-total-val">₹0</span>
+      </div>
+      <button id="checkout-btn" class="primary-btn checkout-btn">
+        <span>Proceed to Checkout</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-brand-col">
+        <div class="footer-logo">
+          <span class="logo-amul">Amul</span>
+          <span class="logo-kool">KOOL</span>
+        </div>
+        <p class="footer-tagline">Gujarat Cooperative Milk Marketing Federation Ltd. (GCMMF), Anand, Gujarat, India.</p>
+        <p class="footer-copy">© 2026 Amul India. All rights reserved. The Taste of India.</p>
+      </div>
+
+      <div class="footer-links-col">
+        <h4>Navigation</h4>
+        <a href="#scroll-spacer">Animation</a>
+        <a href="#flavors">Flavors & Variants</a>
+        <a href="#nutrition">Nutritional Profile</a>
+        <a href="#why-kool">Why Amul Kool</a>
+        <a href="#store-locator">Cold-Chain Network</a>
+        <a href="#order-now">Order Packs</a>
+      </div>
+
+      <div class="footer-contact-col">
+        <h4>Toll-Free Consumer Helpline</h4>
+        <p class="helpline"><i class="fa-solid fa-phone"></i> 1800 258 3333</p>
+        <p><i class="fa-solid fa-envelope"></i> customercare@amul.coop</p>
+        <div class="social-row">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
